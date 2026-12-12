@@ -1,0 +1,6 @@
+T01 PASS | Normal input: backup then recover practice-data.csv (24 records) | expected: backup v1 created (24 records); recovered file SHA-256 equals original | observed: backup v1 created (24 records); recovered from v1; hash_match=True
+T02 PASS | Missing or empty input: empty working file | expected: backup rejected with 'empty input'; no backup version created | observed: backup rejected: empty input; versions=0
+T03 PASS | Constraint violation: requests=-5 (must be >= 0) | expected: backup rejected naming line 2 and requests; no version created | observed: backup rejected: line 2: requests=-5 violates constraint >= 0; versions=0
+T04 PASS | Rollback: undo an edited unit_cost (v2) by returning to v1 | expected: working file hash equals v1 hash | observed: rolled back to v1; versions=2; hash_match=True
+T05 PASS | Recovery: working file deleted | expected: latest verified backup restored; hash equals original | observed: recovered from v1; hash_match=True
+T06 PASS | Corrupt backup: v2 modified after creation | expected: recover skips v2 and uses v1; rollback to v2 refused (checksum) | observed: recovered from v1; rollback refused: v2 failed checksum (corrupt); hash_match_v1=True

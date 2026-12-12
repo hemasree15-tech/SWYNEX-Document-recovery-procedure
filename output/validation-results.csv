@@ -1,0 +1,7 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input: backup then recover practice-data.csv (24 records),backup v1 created (24 records); recovered file SHA-256 equals original,backup v1 created (24 records); recovered from v1; hash_match=True,PASS,logs/test-log.txt
+T02,Missing or empty input: empty working file,backup rejected with 'empty input'; no backup version created,backup rejected: empty input; versions=0,PASS,logs/test-log.txt
+T03,Constraint violation: requests=-5 (must be >= 0),backup rejected naming line 2 and requests; no version created,backup rejected: line 2: requests=-5 violates constraint >= 0; versions=0,PASS,logs/test-log.txt
+T04,Rollback: undo an edited unit_cost (v2) by returning to v1,working file hash equals v1 hash,rolled back to v1; versions=2; hash_match=True,PASS,logs/test-log.txt
+T05,Recovery: working file deleted,latest verified backup restored; hash equals original,recovered from v1; hash_match=True,PASS,logs/test-log.txt
+T06,Corrupt backup: v2 modified after creation,recover skips v2 and uses v1; rollback to v2 refused (checksum),recovered from v1; rollback refused: v2 failed checksum (corrupt); hash_match_v1=True,PASS,logs/test-log.txt
